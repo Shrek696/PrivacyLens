@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content="Check what your browser reveals and review site permissions. Free, private and processed locally." />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>PrivacyLens · DuckGuard Security</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="topbar">
+        <div class="brand" dir="ltr"><img src="./duck.png" alt="" width="80" height="66" />Privacy<span>Lens</span></div>
+        <nav>
+          <button type="button" id="language" aria-haspopup="dialog" aria-controls="languages"></button>
+          <span class="divider"></span>
+          <button type="button" id="theme" class="icon-button"></button>
+          <button type="button" id="help" class="icon-button" aria-haspopup="dialog"></button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="badge"></div>
+        <h1></h1>
+      </div>
+      <div class="cards">
+        <section class="card browser" aria-labelledby="browser-title">
+          <div class="card-head">
+            <h2 id="browser-title"></h2>
+            <button type="button" id="more" aria-controls="extra" aria-expanded="false"></button>
+          </div>
+          <div id="primary" class="rows"></div>
+          <div id="extra" class="rows" hidden></div>
+          <div class="card-foot">
+            <span id="status" role="status" aria-live="polite"></span>
+            <button type="button" id="refresh"></button>
+          </div>
+        </section>
+        <section class="card permissions" aria-labelledby="permissions-title">
+          <div class="card-head"><h2 id="permissions-title"></h2></div>
+          <div class="rows" id="states"></div>
+          <aside id="fingerprint"></aside>
+          <button type="button" class="card-foot" id="tips" aria-haspopup="dialog"></button>
+        </section>
+      </div>
+      <footer></footer>
+    </main>
+    <dialog id="languages" aria-labelledby="language-title">
+      <div class="dialog-title">
+        <h2 id="language-title"></h2>
+        <button type="button" class="close icon-button"></button>
+      </div>
+      <label class="search">
+        <span></span>
+        <input type="search" dir="auto" autocomplete="off" spellcheck="false" autofocus />
+      </label>
+      <div id="options"></div>
+      <p class="empty" role="status" hidden></p>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-title">
+        <h2 id="detail-title"></h2>
+        <button type="button" class="close icon-button" autofocus></button>
+      </div>
+      <div id="detail-body"></div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

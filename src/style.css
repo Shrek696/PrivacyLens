@@ -1,0 +1,263 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #101114;
+  --text: #fff;
+  --value: #dde4ea;
+  --muted: #bec6ce;
+  --quiet: #969ea7;
+  --line: #56595c;
+  --edge: #73777b;
+  --accent: #fde20e;
+  --cyan: #17edfd;
+  --yellow: #fde20e;
+  --inset: #112630;
+  --soft: #ffffff0b;
+  --strong: #090a0d;
+  font: clamp(11px, min(.958vw, 1.7vh), 20px)/1.22 'Figtree Variable', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-synthesis: none;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f5f7f9;
+  --panel: #fff;
+  --text: #10141a;
+  --value: #283640;
+  --muted: #485762;
+  --quiet: #5b6772;
+  --line: #c9d1d8;
+  --edge: #aab4bd;
+  --accent: #826300;
+  --cyan: #007784;
+  --inset: #e3f7fa;
+  --soft: #071d3109;
+  --strong: #eef2f4;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+body { min-width: 1000px; font-size: 1.25rem }
+[hidden] { display: none !important }
+button, input { color: inherit; background: none; font: inherit; border: 0; padding: 0; margin: 0 }
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: start;
+  transition: color .16s, background-color .16s, transform .16s;
+}
+button:disabled { cursor: default }
+button:focus-visible, input:focus-visible { outline: .17rem solid var(--cyan); outline-offset: .15rem }
+button:active:not(:disabled) { transform: scale(.984) }
+svg { flex: none; width: 1em; height: 1em; display: block }
+::selection { color: #000; background: var(--yellow) }
+.topbar, main { width: min(100%, 112rem); margin-inline: auto }
+.masthead { border-bottom: 1px solid var(--edge) }
+.topbar, nav, .brand, .badge, .card-head, .card-foot, #status, h2, footer, .dialog-title, .search { display: flex; align-items: center }
+.topbar { height: 4.875rem; justify-content: space-between; padding-inline: 3rem 2.45rem }
+.brand { font: 800 3.13rem/1 'Montserrat Variable', sans-serif; letter-spacing: -.038em }
+.brand img { width: 5.18rem; height: auto; margin-right: .77rem }
+.brand span, .accent { color: var(--accent) }
+nav { gap: 1.6rem }
+nav button:hover, .close:hover { color: var(--accent) }
+#language { font-size: 1.8rem; gap: .78rem; font-weight: 500; letter-spacing: -.025em }
+#language svg:first-child { font-size: 2rem }
+#language svg:last-child, #more svg { font-size: .9em; stroke-width: 2.6 }
+.divider { width: 1px; height: 2.85rem; background: var(--edge); margin-inline-start: .2rem }
+.icon-button { border-radius: 50%; width: 1.1em; height: 1.1em; font-size: 2.55rem }
+#theme svg { stroke-width: 1.45 }
+.hero { text-align: center; padding: 1.54rem 0 2.8rem }
+.badge { justify-content: center; gap: .92rem; font-size: 1.88rem; letter-spacing: -.015em }
+.badge svg { color: var(--accent); font-size: 2.4rem; stroke-width: 1.7 }
+h1 {
+  margin: .55rem auto 0;
+  font: 800 4.32rem/1.09 'Montserrat Variable', 'Segoe UI', sans-serif;
+  letter-spacing: -.037em;
+  text-wrap: balance;
+}
+.accent { position: relative; display: inline-block }
+.accent svg {
+  color: var(--yellow);
+  position: absolute;
+  inset-inline-end: 1.5%;
+  top: 97%;
+  width: 68%;
+  height: 1.5rem;
+}
+.cards { margin-inline: 1.95rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem }
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.35rem;
+  border: max(1.5px, .125rem) solid var(--edge);
+  background: var(--panel);
+  min-height: 35.5rem;
+  min-width: 0;
+  animation: rise .34s cubic-bezier(.16,.8,.24,1) both;
+}
+:root[data-theme=light] .card { box-shadow: 0 .45rem 1.4rem #1836560c }
+@keyframes rise { from { opacity: 0; transform: translateY(.5rem) } to { opacity: 1; transform: translateY(0) } }
+.card-head { min-height: 5.14rem; padding: .65rem 1.8rem .65rem 2.1rem; border-bottom: 1px solid var(--edge); justify-content: space-between; gap: .8rem }
+h2 { font-size: 2.6rem; font-weight: 800; line-height: 1.08; letter-spacing: -.023em; gap: 1.25rem }
+.card-head h2 svg { color: var(--cyan); font-size: 3.72rem }
+.browser h2 { gap: 1.83rem }
+.browser h2 svg { font-size: 4rem; height: 3.65rem; stroke-width: 1.53; transform: scaleX(1.1) }
+#more { flex-shrink: 0; font-size: 1.19rem; font-weight: 620; gap: .42rem; color: var(--muted); padding-block: .6rem; border-radius: .4rem }
+#more:hover, #more[aria-expanded=true] { color: var(--cyan) }
+#more svg { transition: transform .18s }
+#more[aria-expanded=true] svg { transform: rotate(180deg) }
+.rows { padding-inline: 1.72rem; display: flex; flex-direction: column }
+#primary { padding-block: .35rem .55rem; flex: 1 }
+.row {
+  flex: 1 0 auto;
+  width: 100%;
+  position: relative;
+  min-height: 4.6rem;
+  justify-content: start;
+  gap: 0;
+  padding: .25rem .55rem .25rem .84rem;
+  line-height: 1.16;
+  font-size: 2rem;
+  font-weight: 790;
+  letter-spacing: -.029em;
+}
+.row + .row, #states .row:first-child { border-top: 1px solid var(--line) }
+#states .row:first-child { border-color: transparent }
+.row > svg { width: 3.05rem; height: 2.87rem; margin-inline-end: 2.37rem; stroke-width: 1.72 }
+.row-label { display: flex; align-items: center; min-width: 0; gap: .5rem; margin-inline-end: auto; padding-inline-end: .38rem }
+.row-label svg { width: 1.18rem; height: 1.18rem; opacity: 0; color: var(--cyan); transition: opacity .16s }
+.row:is(:hover,:focus-visible) .row-label svg { opacity: 1 }
+.row:is(:hover,:focus-visible) { background: var(--soft); border-radius: .4rem }
+.value { text-align: end; color: var(--value); font-weight: 450; overflow-wrap: anywhere; letter-spacing: -.025em }
+.row .value { max-width: 57% }
+.value.muted { color: var(--muted); font-size: .9em }
+#extra { border-top: 1px solid var(--edge); background: var(--soft); animation: rise .2s ease-out; scroll-margin: 2rem }
+#extra .row { font-size: 1.68rem; min-height: 4rem }
+#extra .row > svg { height: 2.25rem; color: var(--muted) }
+.browser:has(#more[aria-expanded=true]) + .card { align-self: start; position: sticky; top: 1.5rem }
+.card-foot { border-top: 1px solid var(--edge); min-height: 5.75rem; justify-content: space-between; padding: .85rem 1.31rem .85rem 2.05rem; gap: .8rem }
+#status { font-size: 1.91rem; gap: .88rem; color: var(--muted); letter-spacing: -.025em; line-height: 1.12 }
+#status svg { font-size: 2.38rem; color: var(--quiet); stroke-width: 2.2 }
+#refresh {
+  background: var(--yellow);
+  color: #050608;
+  border-radius: .91rem;
+  gap: 1.38rem;
+  padding: .7rem 1.81rem;
+  min-height: 3.84rem;
+  font-size: 1.89rem;
+  font-weight: 805;
+  letter-spacing: -.02em;
+  line-height: 1.06;
+}
+#refresh svg { font-size: 2.35rem; stroke-width: 2.1 }
+#refresh:hover { background: #ffeb4b; transform: translateY(-.1rem) }
+#refresh:disabled svg, .checking svg { animation: spin .6s ease infinite }
+@keyframes spin { to { transform: rotate(1turn) } }
+
+#states { flex: 1; padding-top: .24rem }
+#states .row { padding-inline: .82rem .4rem; min-height: 3.64rem }
+#states .row > svg { margin-inline-end: 2.05rem; height: 2.57rem }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .67rem;
+  padding: .37rem 1.03rem;
+  min-height: 2.9rem;
+  border-radius: 1.18rem;
+  font-size: 1.72rem;
+  font-weight: 650;
+  letter-spacing: -.021em;
+  line-height: 1.15;
+  text-align: center;
+}
+.row .pill { min-width: 12.9rem; margin-inline-start: auto }
+.pill svg { font-size: 1.18em; stroke-width: 2.35 }
+.ask { background: #412600; color: #ffb526 }
+.blocked { background: #113526; color: #82efb6 }
+.allowed { background: #412021; color: #ffa69e }
+.unavailable { background: #2a3036; color: #d3dae2 }
+:root[data-theme=light] .ask { background: #fff0cf; color: #824800 }
+:root[data-theme=light] .blocked { background: #dcf7ea; color: #116243 }
+:root[data-theme=light] .allowed { background: #ffe4df; color: #9c2c29 }
+:root[data-theme=light] .unavailable { background: #e7edf3; color: #3e4c59 }
+#fingerprint {
+  display: flex;
+  align-items: center;
+  gap: 1.92rem;
+  margin: .7rem 1.3rem .85rem;
+  padding: .83rem 1.8rem .83rem 2.1rem;
+  border-radius: 1.1rem;
+  background: var(--inset);
+}
+#fingerprint > svg { color: var(--cyan); font-size: 5.85rem }
+h3 { font-size: 2.14rem; letter-spacing: -.023em; font-weight: 805; line-height: 1.12 }
+#fingerprint p { font-size: 1.75rem; color: var(--value); line-height: 1.22; margin-top: .48rem; letter-spacing: -.02em; text-wrap: pretty }
+#tips { width: 100%; font-weight: 780; font-size: 2rem; min-height: 5rem; padding-inline: 2.25rem 2.05rem; letter-spacing: -.023em; border-radius: 0 0 1.35rem 1.35rem }
+#tips svg { font-size: 2.66rem; transition: translate .17s }
+#tips:hover { background: var(--soft) }
+#tips:hover svg { translate: .22rem; color: var(--cyan) }
+[dir=rtl] #tips svg { transform: scaleX(-1) }
+[dir=rtl] #tips:hover svg { translate: -.22rem }
+footer { justify-content: center; padding: 1.7rem 0 1.25rem; font-size: 2rem; letter-spacing: -.014em; gap: 1rem }
+footer svg { font-size: 2.12rem }
+
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(44rem, 85vw);
+  max-height: 85vh;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 1.34rem;
+  color: var(--text);
+  padding: 1.9rem;
+  box-shadow: 0 1rem 5rem #0005;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) transparent;
+}
+dialog[open] { animation: rise .18s ease-out }
+dialog::backdrop { background: #000a; backdrop-filter: blur(5px) }
+.dialog-title { justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem }
+.dialog-title h2 { font-size: 2.1rem }
+.close { font-size: 1.92rem; color: var(--muted) }
+#detail-body p { color: var(--value); text-wrap: pretty }
+#detail-body .reading { margin-bottom: .78rem; color: var(--cyan); font-size: 1.75rem }
+.reading .value { color: inherit; font-weight: 700 }
+.explanation + .explanation, .scope + .explanation { border-top: 1px solid var(--line); margin-top: 1.1rem; padding-top: 1.1rem }
+.explanation h3 { font-size: 1.52rem; margin-bottom: .48rem; display: flex; align-items: center; gap: .7rem }
+.explanation .pill { font-size: 1.12rem; min-height: 2rem; gap: .4rem; padding: .3rem .6rem; flex-shrink: 0 }
+#languages { width: 31rem }
+.search { background: var(--strong); border-radius: .72rem; border: 1px solid var(--line); gap: .65rem; padding-inline: .96rem; color: var(--muted) }
+.search:focus-within { border-color: var(--cyan) }
+.search input { outline: none; color: var(--text); width: 100%; height: 3.45rem; font-size: 1.27rem }
+#options { max-height: 47vh; overflow-y: auto; margin-top: .9rem; padding: .25rem }
+.option { border-radius: .55rem; width: 100%; padding: .66rem .85rem; justify-content: flex-start; gap: .75rem; font-size: 1.38rem; font-weight: 630 }
+.option:hover, .option:focus-visible { background: var(--soft) }
+.option[aria-current] { color: var(--cyan); background: var(--inset) }
+.option svg { margin-inline-start: auto }
+.translation { color: var(--muted); font-size: 1.13rem; font-weight: 450 }
+.empty { text-align: center; margin: 1rem; color: var(--muted) }
+
+:root:is(:lang(ru),:lang(vi)) { font-family: 'Montserrat Variable', 'Segoe UI', sans-serif }
+:root:is(:lang(ja),:lang(zh),:lang(ko),:lang(hi),[dir=rtl]) { font-family: 'Segoe UI', Tahoma, 'Nirmala UI', sans-serif; font-synthesis: weight }
+:root:is(:lang(ja),:lang(zh),:lang(ko),:lang(hi),[dir=rtl]) h1 { font-family: inherit }
+:root[dir=rtl] :is(h1, h2, h3, button, .badge, .value, #status, #fingerprint p, footer) { letter-spacing: 0 }
+:root[dir=rtl] .accent svg { top: 108% }
+:root:not(:lang(en),:lang(sv)) .card-head h2 { font-size: 2.18rem }
+:root:not(:lang(en),:lang(sv)) :is(.row, #refresh, #tips, #status) { font-size: 1.68rem }
+:root:not(:lang(en),:lang(sv)) #fingerprint p { font-size: 1.5rem }
+:root:not(:lang(en),:lang(sv)) .row .pill { font-size: 1.46rem }
+:root:not(:lang(en),:lang(sv)) h1 { font-size: 3.95rem }
+:root:not(:lang(en),:lang(sv)) #refresh { padding-inline: 1.3rem; gap: .82rem }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
