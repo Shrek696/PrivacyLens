@@ -4,6 +4,8 @@
 
 # PrivacyLens
 
+**[Open PrivacyLens in your desktop browser](https://shrek696.github.io/PrivacyLens/)**
+
 **What can websites see?** PrivacyLens shows what your desktop browser reveals and which permissions this site has. It runs in your browser, costs nothing and needs no account.
 
 ![PrivacyLens dashboard with browser information on the left and site permissions on the right](docs/overview.png)
@@ -80,7 +82,7 @@ The app uses HTML, CSS, TypeScript and Vite. It needs no application server or A
 
 Run the build before the desktop tests. The browser suite looks in standard Windows installation folders. To choose another installation, set `CHROME_BIN`, `EDGE_BIN`, `BRAVE_BIN` or `FIREFOX_BIN` to an executable path. The suite uses a temporary loopback server and checks requests, permission states, storage, language switching and the interface.
 
-For GitHub Pages, serve the contents of `dist/` as the Pages artifact. Vite uses relative asset paths so the site also works under a repository subpath. Use HTTPS or localhost for browser APIs that require a secure context.
+The [GitHub Pages workflow](.github/workflows/pages.yml) runs the tests and builds the site on each push to `main`. It publishes only the contents of `dist/`. Vite uses relative asset paths so the site works under a repository subpath. Use HTTPS or localhost for browser APIs that require a secure context.
 
 </details>
 
